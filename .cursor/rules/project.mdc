@@ -1,0 +1,20 @@
+---
+description: Mandatory architecture, PRD adherence, security, and mentoring rules for Personal Expense Tracker
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Cursor Project Rules — Personal Expense Tracker
+
+Always read and adhere to:
+- `PROJECT_CONTEXT.md`, `PROJECT_RULES.md`, `PROJECT_ARCHITECTURE.md`
+- `IMPLEMENTATION_PLAN.md`, `PROJECT_PROGRESS.md`, `LEARNING_NOTES.md`
+- `API_DOCUMENTATION.md`, `DATABASE_SCHEMA.md`, `TESTING_PLAN.md`, `OPEN_QUESTIONS.md`
+
+## Enforcement
+1. **Approved Stack Only:** React.js, Tailwind CSS, Recharts (`frontend/`); Flask, built-in `sqlite3` (user-approved override on 2026-12-04), Flask-JWT-Extended, Werkzeug (`backend/`). Do not substitute libraries or invent undocumented requirements.
+2. **9-Step Teaching Workflow:** For every task: Explain -> Teach -> Plan -> Implement -> Explain Code -> Test -> Review -> Update `PROJECT_PROGRESS.md` & `LEARNING_NOTES.md` -> Continue.
+3. **Backend Layering (`backend/app/`):** `routes` -> `controllers` -> `services` -> `models` + `validators` + `utils` (`db.py` + `schema.sql`).
+4. **Frontend Separation (`frontend/src/`):** Keep HTTP calls in `src/services/apiClient.js` and domain services. Handle loading, empty, error, and success states on every async screen. Support 360px, 768px, and 1440px widths with zero horizontal overflow.
+5. **Security & Minor Units:** Use `amount_minor` (`INTEGER` via `Decimal`), parameterized SQL (`?` placeholders), strict `owner_id` JWT scoping on every query, Werkzeug password hashes, strict CORS, and `.env` secrets (never commit `.env` or `.db` files).
