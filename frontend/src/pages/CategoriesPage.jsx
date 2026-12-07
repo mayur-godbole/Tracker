@@ -193,13 +193,13 @@ export default function CategoriesPage() {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className={`rounded-xl border bg-white p-4 flex items-center justify-between gap-3 ${
-                cat.is_archived ? "border-slate-200 opacity-70" : "border-slate-200"
+              className={`group rounded-2xl border bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-between gap-3 ${
+                cat.is_archived ? "border-slate-200 opacity-70" : "border-slate-200/90"
               }`}
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-xs transition-transform duration-200 group-hover:scale-105"
                   style={{ backgroundColor: cat.color || "#64748B" }}
                 >
                   <CategoryIcon name={cat.icon} className="h-5 w-5" />
@@ -223,7 +223,7 @@ export default function CategoriesPage() {
                     setFormOpen(true);
                   }}
                   aria-label={`Edit ${cat.name}`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
                 >
                   <Pencil className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -235,7 +235,7 @@ export default function CategoriesPage() {
                       ? `Restore ${cat.name}`
                       : `Archive ${cat.name}`
                   }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
                 >
                   {cat.is_archived ? (
                     <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ export default function CategoriesPage() {
                     setDeleteTarget(cat);
                   }}
                   aria-label={`Delete ${cat.name}`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>

@@ -17,7 +17,7 @@ export default function MobileNav({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex lg:hidden bg-slate-900/50"
+      className="fixed inset-0 z-50 flex lg:hidden bg-slate-950/60 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
@@ -26,14 +26,14 @@ export default function MobileNav({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
-        className="w-72 max-w-[85vw] h-full bg-white shadow-xl flex flex-col"
+        className="animate-drawer-in w-72 max-w-[85vw] h-full bg-slate-950 text-slate-300 shadow-2xl flex flex-col border-r border-slate-800"
       >
-        <div className="flex h-16 items-center justify-between px-4 border-b border-slate-200">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white">
+        <div className="flex h-16 items-center justify-between px-4 border-b border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
               <Wallet className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="text-base font-semibold text-slate-900">
+            <span className="text-base font-semibold text-white">
               ExpenseTracker
             </span>
           </div>
@@ -41,7 +41,7 @@ export default function MobileNav({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-500 cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -54,10 +54,10 @@ export default function MobileNav({ isOpen, onClose }) {
               to={to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 min-h-11 px-3 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${
+                `flex items-center gap-3 min-h-11 px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-brand-500 ${
                   isActive
-                    ? "bg-brand-50 text-brand-700"
-                    : "text-slate-700 hover:bg-slate-100"
+                    ? "bg-brand-600/20 text-white ring-1 ring-brand-500/40"
+                    : "text-slate-300 hover:bg-slate-900 hover:text-white"
                 }`
               }
             >
