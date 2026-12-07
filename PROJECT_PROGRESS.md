@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md — Module & Task Checklist
 
-> **Current Phase:** Milestone 2 Complete (`10/10`) — Ready for Milestone 3 (`M3-T1`: Dashboard Aggregations)  
+> **Current Phase:** Milestone 3 — Dashboard & Analytics (Complete — Next: `M4-T1`)  
 > **Last Updated:** 2026-12-07
 
 ---
@@ -12,7 +12,7 @@
 | Phase 0 — Decisions & Provisioning | Done | 3 / 3 |
 | M1 — Foundation | Done | 5 / 5 |
 | M2 — Identity, Categories & Transactions | Done | 10 / 10 |
-| M3 — Dashboard & Analytics | Pending | 0 / 3 |
+| M3 — Dashboard & Analytics | Done | 3 / 3 |
 | M4 — Budgets, Notifications & Savings Goals | Pending | 0 / 5 |
 | M5 — Reports, Profile/Settings & QA | Pending | 0 / 8 |
 | M6 — Production Deployment & Handover | Pending | 0 / 4 |
@@ -53,9 +53,9 @@
 - [x] `M2-T10` Frontend `IncomePage` & `ExpensesPage` — reusing shared `TransactionLedgerView` (`14/14` Vitest passing)
 
 ## M3 — Financial Overview (Week 3)
-- [ ] `M3-T1` Backend Dashboard aggregations (`/summary`, `/trends`, `/category-breakdown`)
-- [ ] `M3-T2` Frontend Recharts components (`IncomeExpenseChart`, `CategoryPieChart`) & KPI cards
-- [ ] `M3-T3` Assemble `DashboardPage` with period selector & all async states
+- [x] `M3-T1` Backend Dashboard aggregations (`/summary`, `/trends`, `/category-breakdown`) — 3 pytest integration tests passing (`47/47` total)
+- [x] `M3-T2` Frontend Recharts components (`IncomeExpenseChart`, `CategoryPieChart`) & KPI cards — 3 Vitest tests (`17/17` total), `oxlint`, and `vite build` passing
+- [x] `M3-T3` Assemble `DashboardPage` with period selector & all async states — wired to `/dashboard`, 2 Vitest tests (`19/19` total), `oxlint`, and `vite build` passing
 
 ## M4 — Planning Features (Week 4)
 - [ ] `M4-T1` Backend Notifications repository, service & routes (`/notifications`, `read`, `read-all`)
