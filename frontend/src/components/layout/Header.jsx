@@ -1,11 +1,14 @@
-import { Bell, CheckCircle2, Menu, WifiOff } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Bell, CheckCircle2, LogOut, Menu, WifiOff } from "lucide-react";
+import { useContext, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/authContextValue";
 import { checkHealth } from "../../services/systemService";
 import { PRIMARY_NAV_ITEMS } from "./navigation";
 
 export default function Header({ onOpenMobileNav }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const auth = useContext(AuthContext);
   const [apiStatus, setApiStatus] = useState("checking");
 
   useEffect(() => {
@@ -27,8 +30,14 @@ export default function Header({ onOpenMobileNav }) {
   );
   const pageTitle = currentItem?.label || "Personal Expense Tracker";
 
+  const handleLogout = async () => {
+    if (!auth?.logout) return;
+    await auth.logout();
+    navigate("/login", { replace: true });
+  };
+
   return (
-    <header className="h-16 shrink-0 border-b border-slate-200 bg-white px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="h-16 shrink-0 border-b border-slate-200 bg-white px-4 sm:px-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -43,11 +52,11 @@ export default function Header({ onOpenMobileNav }) {
         </h1>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <span
           role="status"
           aria-live="polite"
-          className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium border ${
+          className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium border ${
             apiStatus === "ok"
               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
               : apiStatus === "error"
@@ -70,6 +79,12 @@ export default function Header({ onOpenMobileNav }) {
           )}
         </span>
 
+        {auth?.user && (
+          <span className="hidden sm:inline text-sm font-medium text-slate-700 max-w-36 truncate">
+            {auth.user.full_name}
+          </span>
+        )}
+
         <button
           type="button"
           aria-label="Notifications"
@@ -77,6 +92,18 @@ export default function Header({ onOpenMobileNav }) {
         >
           <Bell className="h-5 w-5" aria-hidden="true" />
         </button>
+
+        {auth?.isAuthenticated && (
+          <button
+            type="button"
+            onClick={handleLogout}
+            aria-label="Sign out"
+            className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Sign out</span>
+          </button>
+        )}
       </div>
     </header>
   );
