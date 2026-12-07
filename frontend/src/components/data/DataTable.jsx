@@ -13,17 +13,17 @@ export default function DataTable({
   onView,
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
       {/* Mobile card list (360px safe, zero horizontal overflow) */}
-      <ul className="divide-y divide-slate-200 md:hidden">
+      <ul className="divide-y divide-slate-100 md:hidden">
         {items.map((tx) => {
           const isIncome = tx.type === "income";
           return (
-            <li key={tx.id} className="p-4 space-y-2.5">
+            <li key={tx.id} className="p-4 space-y-2.5 transition-colors hover:bg-slate-50/70">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-xs"
                     style={{ backgroundColor: tx.category?.color || "#64748B" }}
                   >
                     <CategoryIcon name={tx.category?.icon} className="h-4 w-4" />
@@ -43,8 +43,10 @@ export default function DataTable({
                   </div>
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 text-sm font-semibold shrink-0 ${
-                    isIncome ? "text-emerald-700" : "text-red-700"
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold tabular-nums shrink-0 ${
+                    isIncome
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-red-50 text-red-700"
                   }`}
                 >
                   {isIncome ? (
@@ -144,10 +146,12 @@ export default function DataTable({
                     {PAYMENT_METHOD_LABELS[tx.payment_method] ||
                       tx.payment_method}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-right font-semibold">
+                  <td className="py-3.5 px-4 whitespace-nowrap text-right font-semibold tabular-nums">
                     <span
-                      className={`inline-flex items-center justify-end gap-1 ${
-                        isIncome ? "text-emerald-700" : "text-red-700"
+                      className={`inline-flex items-center justify-end gap-1 rounded-lg px-2.5 py-1 ${
+                        isIncome
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-red-50 text-red-700"
                       }`}
                     >
                       {isIncome ? (

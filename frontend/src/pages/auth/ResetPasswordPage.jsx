@@ -4,6 +4,7 @@ import { Button, Input } from "../../components/common";
 import { confirmPasswordReset } from "../../services/authService";
 import AuthCardLayout from "./AuthCardLayout";
 import PasswordInput from "./PasswordInput";
+import PasswordStrengthMeter from "./PasswordStrengthMeter";
 
 export default function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
@@ -82,16 +83,19 @@ export default function ResetPasswordPage() {
           placeholder="Paste reset token"
         />
 
-        <PasswordInput
-          label="New password"
-          name="new_password"
-          autoComplete="new-password"
-          required
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          error={fieldErrors.new_password}
-          helperText="10–128 characters with uppercase, lowercase, number, and special symbol."
-        />
+        <div>
+          <PasswordInput
+            label="New password"
+            name="new_password"
+            autoComplete="new-password"
+            required
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            error={fieldErrors.new_password}
+            helperText="10–128 characters with uppercase, lowercase, number, and special symbol."
+          />
+          <PasswordStrengthMeter password={newPassword} />
+        </div>
 
         <PasswordInput
           label="Confirm new password"

@@ -34,15 +34,15 @@ export default function Input({
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : helperText ? helperId : undefined}
-        className={`w-full min-h-11 rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-1 ${
+        className={`w-full min-h-11 rounded-xl border bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 ${
           error
-            ? "border-red-500 focus-visible:outline-red-600"
-            : "border-slate-300 focus-visible:outline-brand-600"
+            ? "border-red-400 focus-visible:outline-red-600"
+            : "border-slate-200 hover:border-slate-300 focus-visible:outline-brand-600"
         } ${className}`}
         {...props}
       />
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-600">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-red-600">
           {error}
         </p>
       ) : helperText ? (

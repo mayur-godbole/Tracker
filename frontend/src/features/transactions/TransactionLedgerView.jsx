@@ -201,12 +201,12 @@ export default function TransactionLedgerView({ mode = "all" }) {
     <section className="max-w-6xl mx-auto space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         {forcedType ? (
-          <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 flex items-center gap-3">
+          <div className="rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-xs flex items-center gap-4">
             <span
-              className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+              className={`flex h-11 w-11 items-center justify-center rounded-xl ${
                 forcedType === "income"
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-red-50 text-red-700"
+                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                  : "bg-red-50 text-red-700 ring-1 ring-red-200"
               }`}
             >
               {forcedType === "income" ? (
@@ -221,7 +221,7 @@ export default function TransactionLedgerView({ mode = "all" }) {
                   ? "Filtered Total Income"
                   : "Filtered Total Expenses"}
               </p>
-              <p className="text-lg font-semibold text-slate-900">
+              <p className="text-xl font-semibold text-slate-900 tabular-nums">
                 {summary
                   ? formatMoney(summary.total, summary.currency)
                   : "—"}

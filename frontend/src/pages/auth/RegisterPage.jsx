@@ -4,6 +4,7 @@ import { Button, Input } from "../../components/common";
 import { useAuth } from "../../hooks/useAuth";
 import AuthCardLayout from "./AuthCardLayout";
 import PasswordInput from "./PasswordInput";
+import PasswordStrengthMeter from "./PasswordStrengthMeter";
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -102,16 +103,19 @@ export default function RegisterPage() {
           placeholder="aarav@example.com"
         />
 
-        <PasswordInput
-          label="Password"
-          name="password"
-          autoComplete="new-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={fieldErrors.password}
-          helperText="10–128 characters with uppercase, lowercase, number, and special symbol."
-        />
+        <div>
+          <PasswordInput
+            label="Password"
+            name="password"
+            autoComplete="new-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={fieldErrors.password}
+            helperText="10–128 characters with uppercase, lowercase, number, and special symbol."
+          />
+          <PasswordStrengthMeter password={password} />
+        </div>
 
         <PasswordInput
           label="Confirm password"
