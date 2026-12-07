@@ -10,8 +10,12 @@ from app.config import get_config, validate_config
 from app.db import init_app_db
 from app.errors import register_error_handlers
 from app.extensions import cors, jwt, limiter
+from app.middleware.jwt_callbacks import register_jwt_callbacks
 from app.middleware.request_id import register_request_id_middleware
+from app.routes.auth_routes import auth_bp
+from app.routes.category_routes import category_bp
 from app.routes.health_routes import health_bp
+from app.routes.transaction_routes import transaction_bp
 
 
 def create_app(
@@ -35,11 +39,15 @@ def create_app(
         supports_credentials=False,
     )
     jwt.init_app(app)
+    register_jwt_callbacks(app)
     limiter.init_app(app)
 
     init_app_db(app)
     register_request_id_middleware(app)
     register_error_handlers(app)
     app.register_blueprint(health_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(category_bp)
+    app.register_blueprint(transaction_bp)
 
     return app
