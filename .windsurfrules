@@ -1,0 +1,21 @@
+# Windsurf Project Rules — Personal Expense Tracker
+
+Follow the PRD-backed specifications (with user-approved SQLite3 override) in:
+- PROJECT_CONTEXT.md
+- PROJECT_RULES.md
+- PROJECT_ARCHITECTURE.md
+- IMPLEMENTATION_PLAN.md
+- PROJECT_PROGRESS.md
+- LEARNING_NOTES.md
+- API_DOCUMENTATION.md
+- DATABASE_SCHEMA.md
+- TESTING_PLAN.md
+- DEPLOYMENT_GUIDE.md
+- OPEN_QUESTIONS.md
+
+Mandatory Constraints:
+1. Enforce the approved stack (React.js, Tailwind CSS, Recharts, Python Flask, built-in sqlite3 [approved override 2026-12-04], Flask-JWT-Extended, Werkzeug, Render, Vercel).
+2. Follow the 9-step Senior Developer Teaching Mode for every task in IMPLEMENTATION_PLAN.md: Explain -> Teach -> Plan -> Implement -> Explain Code -> Test -> Review -> Update PROJECT_PROGRESS.md & LEARNING_NOTES.md -> Continue.
+3. Preserve separation of concerns: Flask routes/controllers/services/models/validators; React apiClient/services/context/pages/components.
+4. Enforce JWT authentication, Werkzeug password hashing, parameterized SQL (? placeholders), strict owner_id scoping on every query (404 on cross-user access), and integer minor-unit arithmetic (Decimal -> amount_minor).
+5. Do not invent requirements or delete existing working files without approval; log gaps in OPEN_QUESTIONS.md and never commit .env, .db files, or secrets.

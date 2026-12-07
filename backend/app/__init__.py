@@ -1,0 +1,45 @@
+"""Personal Expense Tracker Flask application factory."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from flask import Flask
+
+from app.config import get_config, validate_config
+from app.db import init_app_db
+from app.errors import register_error_handlers
+from app.extensions import cors, jwt, limiter
+from app.middleware.request_id import register_request_id_middleware
+from app.routes.health_routes import health_bp
+
+
+def create_app(
+    env_name: str | None = None,
+    config_overrides: dict[str, Any] | None = None,
+) -> Flask:
+    """Create and configure a Flask application instance."""
+    app = Flask(__name__)
+
+    config_cls = get_config(env_name)
+    app.config.from_object(config_cls)
+    if config_overrides:
+        app.config.update(config_overrides)
+
+    if app.config.get("ENV_NAME") == "production":
+        validate_config(config_cls)
+
+    cors.init_app(
+        app,
+        resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGINS"]}},
+        supports_credentials=False,
+    )
+    jwt.init_app(app)
+    limiter.init_app(app)
+
+    init_app_db(app)
+    register_request_id_middleware(app)
+    register_error_handlers(app)
+    app.register_blueprint(health_bp)
+
+    return app
