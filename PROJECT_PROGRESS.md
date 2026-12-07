@@ -1,7 +1,7 @@
 # PROJECT_PROGRESS.md — Module & Task Checklist
 
-> **Current Phase:** Milestone 1 Complete — Ready for Milestone 2 (`M2-T1`: User Model, Auth Validators & Password Hashing)  
-> **Last Updated:** 2026-12-04
+> **Current Phase:** Milestone 2 Complete (`10/10`) — Ready for Milestone 3 (`M3-T1`: Dashboard Aggregations)  
+> **Last Updated:** 2026-12-07
 
 ---
 
@@ -11,7 +11,7 @@
 | Setup & Documentation | Done | 100% |
 | Phase 0 — Decisions & Provisioning | Done | 3 / 3 |
 | M1 — Foundation | Done | 5 / 5 |
-| M2 — Identity, Categories & Transactions | Pending | 0 / 10 |
+| M2 — Identity, Categories & Transactions | Done | 10 / 10 |
 | M3 — Dashboard & Analytics | Pending | 0 / 3 |
 | M4 — Budgets, Notifications & Savings Goals | Pending | 0 / 5 |
 | M5 — Reports, Profile/Settings & QA | Pending | 0 / 8 |
@@ -41,16 +41,16 @@
 - [x] `M1-T5` Frontend `apiClient.js` & health check verification — 4 Vitest tests (`10/10` frontend, `13/13` backend passing)
 
 ## M2 — Identity, Categories & Transactions (Weeks 2–3)
-- [ ] `M2-T1` User model, auth validators, Werkzeug password hashing
-- [ ] `M2-T2` Auth service & routes (`/register`, `/login`, `/logout`, `/me`)
-- [ ] `M2-T3` Password recovery (`/forgot-password`, `/reset-password`, `/change-password`) & rate limits
-- [ ] `M2-T4` Frontend `AuthContext`, `ProtectedRoute`, and 4 Auth pages
-- [ ] `M2-T5` Backend Category CRUD, uniqueness, archival & `409` delete guard
-- [ ] `M2-T6` Frontend `CategoriesPage` & category modal/components
-- [ ] `M2-T7` Minor-unit money helpers (`Decimal` <-> `Int64`), date helpers, transaction validators
-- [ ] `M2-T8` Backend Transaction/Income/Expense routes, shared service, search/filter/sort/pagination
-- [ ] `M2-T9` Frontend `TransactionsPage`, `TransactionForm`, `FilterBar`, `DataTable`, `Pagination`
-- [ ] `M2-T10` Frontend `IncomePage` & `ExpensesPage`
+- [x] `M2-T1` User model, auth validators, Werkzeug password hashing — 7 pytest unit/integration tests passing (`20/20` total)
+- [x] `M2-T2` Auth service & routes (`/register`, `/login`, `/logout`, `/me`) — 4 pytest integration tests passing (`24/24` total)
+- [x] `M2-T3` Password recovery (`/forgot-password`, `/reset-password`, `/change-password`) & rate limits — 2 pytest integration tests passing (`429` & token reuse verified)
+- [x] `M2-T4` Frontend `AuthContext`, `ProtectedRoute`, and 4 Auth pages — 2 Vitest auth flow tests passing
+- [x] `M2-T5` Backend Category CRUD, uniqueness, archival & `409` delete guard — 2 pytest integration tests passing
+- [x] `M2-T6` Frontend `CategoriesPage` & category modal/components — Vitest `409` conflict test passing
+- [x] `M2-T7` Minor-unit money helpers (`Decimal` <-> `INTEGER`), date helpers, transaction validators — 14 pytest unit tests passing
+- [x] `M2-T8` Backend Transaction/Income/Expense routes, shared service, search/filter/sort/pagination — 2 pytest integration tests passing (`44/44` total)
+- [x] `M2-T9` Frontend `TransactionsPage`, `TransactionForm`, `FilterBar`, `DataTable`, `Pagination` — Vitest, `oxlint` (`0` warnings), and `vite build` passing
+- [x] `M2-T10` Frontend `IncomePage` & `ExpensesPage` — reusing shared `TransactionLedgerView` (`14/14` Vitest passing)
 
 ## M3 — Financial Overview (Week 3)
 - [ ] `M3-T1` Backend Dashboard aggregations (`/summary`, `/trends`, `/category-breakdown`)
