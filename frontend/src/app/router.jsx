@@ -3,6 +3,7 @@ import ProtectedRoute from "../components/auth/ProtectedRoute";
 import PublicOnlyRoute from "../components/auth/PublicOnlyRoute";
 import { AppShell } from "../components/layout";
 import CategoriesPage from "../pages/CategoriesPage";
+import DashboardPage from "../pages/DashboardPage";
 import ExpensesPage from "../pages/ExpensesPage";
 import IncomePage from "../pages/IncomePage";
 import NotFoundPage from "../pages/NotFoundPage";
@@ -28,15 +29,7 @@ export default function AppRouter() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route
-            path="/dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                description="Financial overview and Recharts analytics are scheduled in Milestone 3."
-              />
-            }
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/income" element={<IncomePage />} />
           <Route path="/expenses" element={<ExpensesPage />} />
