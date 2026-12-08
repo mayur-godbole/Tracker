@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  PiggyBank,
   Plus,
   Sparkles,
 } from "lucide-react";
@@ -11,6 +10,7 @@ import { useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   CategoryPieChart,
+  DashboardBudgetWidget,
   IncomeExpenseChart,
   SummaryKpiGrid,
 } from "../components/charts";
@@ -529,57 +529,12 @@ export default function DashboardPage() {
               )}
             </section>
 
-            {/* Milestone 4 Budget Summary Hook */}
-            <section
-              aria-labelledby="budget-hook-heading"
-              className="xl:col-span-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-200/70">
-                      <PiggyBank className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2
-                        id="budget-hook-heading"
-                        className="text-base font-semibold text-slate-900"
-                      >
-                        Monthly Budgets
-                      </h2>
-                      <p className="text-xs text-slate-500">
-                        Spending limits & threshold alerts
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-                    Milestone 4
-                  </span>
-                </div>
-
-                <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-                  Track monthly category caps and receive automatic alerts at
-                  80% and 100% utilisation once the Budgets & Notifications
-                  module is enabled in Milestone 4.
-                </p>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-500">
-                  Current spend:{" "}
-                  <strong className="text-slate-900 tabular-nums">
-                    {formatMoney(summary?.expenses ?? "0.00", currency)}
-                  </strong>
-                </span>
-                <Link
-                  to="/budgets"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                >
-                  Open Budgets
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </section>
+            <div className="xl:col-span-5 min-w-0">
+              <DashboardBudgetWidget
+                month={dateRange.end_date.slice(0, 7)}
+                currency={currency}
+              />
+            </div>
           </div>
         </>
       )}

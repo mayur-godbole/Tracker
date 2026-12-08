@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 import PublicOnlyRoute from "../components/auth/PublicOnlyRoute";
 import { AppShell } from "../components/layout";
+import BudgetsPage from "../pages/BudgetsPage";
 import CategoriesPage from "../pages/CategoriesPage";
 import DashboardPage from "../pages/DashboardPage";
 import ExpensesPage from "../pages/ExpensesPage";
@@ -34,15 +35,7 @@ export default function AppRouter() {
           <Route path="/income" element={<IncomePage />} />
           <Route path="/expenses" element={<ExpensesPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
-          <Route
-            path="/budgets"
-            element={
-              <PlaceholderPage
-                title="Budgets"
-                description="Monthly budgets and threshold alerts are scheduled in Milestone 4."
-              />
-            }
-          />
+          <Route path="/budgets" element={<BudgetsPage />} />
           <Route
             path="/reports"
             element={

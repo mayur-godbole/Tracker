@@ -1,8 +1,9 @@
-import { Bell, CheckCircle2, LogOut, Menu, WifiOff } from "lucide-react";
+import { CheckCircle2, LogOut, Menu, WifiOff } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/authContextValue";
 import { checkHealth } from "../../services/systemService";
+import NotificationBell from "./NotificationBell";
 import { PRIMARY_NAV_ITEMS } from "./navigation";
 
 export default function Header({ onOpenMobileNav }) {
@@ -89,13 +90,7 @@ export default function Header({ onOpenMobileNav }) {
           </span>
         )}
 
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
-        >
-          <Bell className="h-5 w-5" aria-hidden="true" />
-        </button>
+        <NotificationBell isAuthenticated={Boolean(auth?.isAuthenticated)} />
 
         {auth?.isAuthenticated && (
           <button

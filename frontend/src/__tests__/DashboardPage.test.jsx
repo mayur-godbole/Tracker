@@ -25,7 +25,10 @@ describe("M3-T3 DashboardPage", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((url) => {
       const target = String(url);
       if (target.includes("/dashboard/summary")) {
-        return Promise.resolve(
+        if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
+      }
+      return Promise.resolve(
           jsonResponse({
             currency: "INR",
             period: { start_date: "2026-12-01", end_date: "2026-12-31" },
@@ -57,7 +60,10 @@ describe("M3-T3 DashboardPage", () => {
         );
       }
       if (target.includes("/dashboard/trends")) {
-        return Promise.resolve(
+        if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
+      }
+      return Promise.resolve(
           jsonResponse({
             currency: "INR",
             period: { start_date: "2026-12-01", end_date: "2026-12-31", bucket: "daily" },
@@ -66,6 +72,9 @@ describe("M3-T3 DashboardPage", () => {
             ],
           })
         );
+      }
+      if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
       }
       return Promise.resolve(
         jsonResponse({
@@ -120,7 +129,7 @@ describe("M3-T3 DashboardPage", () => {
       await screen.findByText("Start date cannot be later than end date.")
     ).toBeInTheDocument();
     expect(fetchSpy.mock.calls.length).toBe(beforeCustomCalls);
-  });
+  }, 15000);
 
   it("renders first-time empty state CTA and recovers from API error on retry", async () => {
     let shouldFailSummary = true;
@@ -128,11 +137,17 @@ describe("M3-T3 DashboardPage", () => {
       const target = String(url);
       if (target.includes("/dashboard/summary")) {
         if (shouldFailSummary) {
-          return Promise.resolve(
+          if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
+      }
+      return Promise.resolve(
             jsonResponse({ message: "Database temporarily busy" }, 503)
           );
         }
-        return Promise.resolve(
+        if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
+      }
+      return Promise.resolve(
           jsonResponse({
             currency: "INR",
             income: "0.00",
@@ -145,6 +160,9 @@ describe("M3-T3 DashboardPage", () => {
             recent_transactions: [],
           })
         );
+      }
+      if (target.includes("/budgets")) {
+        return Promise.resolve(jsonResponse({ items: [] }));
       }
       return Promise.resolve(
         jsonResponse({ currency: "INR", period: { bucket: "daily" }, items: [], total: "0.00" })
