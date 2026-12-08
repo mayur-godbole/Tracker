@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md — Module & Task Checklist
 
-> **Current Phase:** Milestone 3 — Dashboard & Analytics (Complete — Next: `M4-T1`)  
+> **Current Phase:** Milestone 4 — Planning Features (`M4-T3` Done, Next: `M4-T4`)  
 > **Last Updated:** 2026-12-07
 
 ---
@@ -13,7 +13,7 @@
 | M1 — Foundation | Done | 5 / 5 |
 | M2 — Identity, Categories & Transactions | Done | 10 / 10 |
 | M3 — Dashboard & Analytics | Done | 3 / 3 |
-| M4 — Budgets, Notifications & Savings Goals | Pending | 0 / 5 |
+| M4 — Budgets, Notifications & Savings Goals | In Progress | 3 / 5 |
 | M5 — Reports, Profile/Settings & QA | Pending | 0 / 8 |
 | M6 — Production Deployment & Handover | Pending | 0 / 4 |
 
@@ -58,9 +58,9 @@
 - [x] `M3-T3` Assemble `DashboardPage` with period selector & all async states — wired to `/dashboard`, 2 Vitest tests (`19/19` total), `oxlint`, and `vite build` passing
 
 ## M4 — Planning Features (Week 4)
-- [ ] `M4-T1` Backend Notifications repository, service & routes (`/notifications`, `read`, `read-all`)
-- [ ] `M4-T2` Backend Budgets CRUD, spent/remaining/utilisation math & deduped threshold alerts
-- [ ] `M4-T3` Transaction-to-budget alert hook + Frontend `BudgetsPage` & Notifications UI
+- [x] `M4-T1` Backend Notifications repository, service & routes (`/notifications`, `read`, `read-all`) — 2 pytest integration tests passing (`49/49` total)
+- [x] `M4-T2` Backend Budgets CRUD, spent/remaining/utilisation math & deduped threshold alerts — `TC-10` & `TC-11` passing (`51/51` total)
+- [x] `M4-T3` Transaction-to-budget alert hook + Frontend `BudgetsPage` & Notifications UI — `52/52` pytest, `21/21` Vitest, `oxlint`, and `vite build` passing
 - [ ] `M4-T4` Backend Savings Goals CRUD, contribution action & completion/deadline alerts
 - [ ] `M4-T5` Frontend `SavingsGoalsPage`, `GoalForm` & contribution modal
 
