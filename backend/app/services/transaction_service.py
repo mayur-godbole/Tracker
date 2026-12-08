@@ -6,6 +6,7 @@ from typing import Any
 
 from app.errors import NotFoundError, UnauthorizedError, ValidationError
 from app.models import category_model, transaction_model, user_model
+from app.services import budget_service
 from app.utils.ids import parse_positive_int_id
 from app.utils.money import format_minor_to_decimal
 from app.utils.response import pagination_meta
@@ -99,7 +100,12 @@ def create_transaction(
         cleaned["type"],
         require_active=True,
     )
-    return transaction_model.create_transaction(owner_id, cleaned)
+    created = transaction_model.create_transaction(owner_id, cleaned)
+    if created["type"] == "expense":
+        budget_service.evaluate_budgets_for_transaction(
+            owner_id, created["date"], category_id=int(created["category_id"])
+        )
+    return created
 
 
 def update_transaction(
@@ -125,9 +131,23 @@ def update_transaction(
             require_active=category_changed,
         )
 
-    return transaction_model.update_transaction(owner_id, tx_id, updates)
+    updated = transaction_model.update_transaction(owner_id, tx_id, updates)
+    if updated["type"] == "expense":
+        budget_service.evaluate_budgets_for_transaction(
+            owner_id, updated["date"], category_id=int(updated["category_id"])
+        )
+    return updated
 
 
 def delete_transaction(owner_id: int, raw_transaction_id: str) -> None:
     tx_id = parse_positive_int_id(raw_transaction_id, "Transaction")
+    existing = transaction_model.get_transaction_row(owner_id, tx_id)
+    if existing is None:
+        raise NotFoundError("Transaction not found.")
     transaction_model.delete_transaction(owner_id, tx_id)
+    if existing["type"] == "expense":
+        budget_service.evaluate_budgets_for_transaction(
+            owner_id,
+            str(existing["date"]),
+            category_id=int(existing["category_id"]),
+        )
