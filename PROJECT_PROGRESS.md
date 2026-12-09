@@ -1,7 +1,7 @@
 # PROJECT_PROGRESS.md — Module & Task Checklist
 
-> **Current Phase:** Milestone 4 — Planning Features (`M4-T3` Done, Next: `M4-T4`)  
-> **Last Updated:** 2026-12-07
+> **Current Phase:** Milestone 5 — Reporting, Settings & QA (`M5-T1` Done, Next: `M5-T2`)  
+> **Last Updated:** 2026-12-09
 
 ---
 
@@ -13,8 +13,8 @@
 | M1 — Foundation | Done | 5 / 5 |
 | M2 — Identity, Categories & Transactions | Done | 10 / 10 |
 | M3 — Dashboard & Analytics | Done | 3 / 3 |
-| M4 — Budgets, Notifications & Savings Goals | In Progress | 3 / 5 |
-| M5 — Reports, Profile/Settings & QA | Pending | 0 / 8 |
+| M4 — Budgets, Notifications & Savings Goals | Done | 5 / 5 |
+| M5 — Reports, Profile/Settings & QA | In Progress | 1 / 8 |
 | M6 — Production Deployment & Handover | Pending | 0 / 4 |
 
 ---
@@ -61,11 +61,11 @@
 - [x] `M4-T1` Backend Notifications repository, service & routes (`/notifications`, `read`, `read-all`) — 2 pytest integration tests passing (`49/49` total)
 - [x] `M4-T2` Backend Budgets CRUD, spent/remaining/utilisation math & deduped threshold alerts — `TC-10` & `TC-11` passing (`51/51` total)
 - [x] `M4-T3` Transaction-to-budget alert hook + Frontend `BudgetsPage` & Notifications UI — `52/52` pytest, `21/21` Vitest, `oxlint`, and `vite build` passing
-- [ ] `M4-T4` Backend Savings Goals CRUD, contribution action & completion/deadline alerts
-- [ ] `M4-T5` Frontend `SavingsGoalsPage`, `GoalForm` & contribution modal
+- [x] `M4-T4` Backend Savings Goals CRUD, contribution action & completion/deadline alerts — `TC-12` passing (`53/53` pytest total)
+- [x] `M4-T5` Frontend `SavingsGoalsPage`, `GoalForm` & contribution modal — `22/22` Vitest, `oxlint`, and `vite build` passing
 
 ## M5 — Reporting, Settings & QA (Weeks 4–5)
-- [ ] `M5-T1` Backend Reports summaries & CSV export (+ PDF export if approved)
+- [x] `M5-T1` Backend Reports summaries & CSV export (+ PDF export if approved) — `TC-14`, `413` caps & PDF verified (`55/55` pytest total)
 - [ ] `M5-T2` Frontend `ReportsPage` with chart/table views & download states
 - [ ] `M5-T3` Backend Profile & Settings endpoints (`/profile`)
 - [ ] `M5-T4` Frontend `ProfilePage`, `SettingsPage` & `ThemeContext`
