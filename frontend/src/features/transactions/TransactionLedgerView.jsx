@@ -15,6 +15,7 @@ import {
 } from "../../components/data";
 import TransactionForm from "../../components/forms/TransactionForm";
 import { listCategories } from "../../services/categoryService";
+import { notifyNotificationsChanged } from "../../services/notificationService";
 import {
   createExpense,
   createIncome,
@@ -156,6 +157,7 @@ export default function TransactionLedgerView({ mode = "all" }) {
       await createTransaction(payload);
       setFeedback("Transaction added.");
     }
+    notifyNotificationsChanged();
     reload();
   };
 
@@ -167,6 +169,7 @@ export default function TransactionLedgerView({ mode = "all" }) {
       await deleteTransaction(deleteTarget.id);
       setDeleteTarget(null);
       setFeedback("Transaction deleted.");
+      notifyNotificationsChanged();
       reload();
     } catch (err) {
       setDeleteError(err?.message || "Unable to delete transaction.");
@@ -183,7 +186,7 @@ export default function TransactionLedgerView({ mode = "all" }) {
         start_date: "",
         end_date: "",
         page: 1,
-      }));
+      })); 
       return;
     }
     const bounds = getMonthDateBounds(monthOffset);
@@ -233,7 +236,6 @@ export default function TransactionLedgerView({ mode = "all" }) {
             Search, filter, sort, and manage all income and expense records.
           </p>
         )}
-
         <div className="flex flex-wrap items-center gap-2">
           {forcedType === "expense" && (
             <div className="flex flex-wrap gap-1.5">
