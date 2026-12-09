@@ -9,6 +9,7 @@ import ExpensesPage from "../pages/ExpensesPage";
 import IncomePage from "../pages/IncomePage";
 import NotFoundPage from "../pages/NotFoundPage";
 import PlaceholderPage from "../pages/PlaceholderPage";
+import SavingsGoalsPage from "../pages/SavingsGoalsPage";
 import TransactionsPage from "../pages/TransactionsPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
 import LoginPage from "../pages/auth/LoginPage";
@@ -45,15 +46,7 @@ export default function AppRouter() {
               />
             }
           />
-          <Route
-            path="/savings-goals"
-            element={
-              <PlaceholderPage
-                title="Savings Goals"
-                description="Savings goals and contributions are scheduled in Milestone 4."
-              />
-            }
-          />
+          <Route path="/savings-goals" element={<SavingsGoalsPage />} />
           <Route
             path="/profile"
             element={
