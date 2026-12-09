@@ -16,8 +16,10 @@ from app.routes.auth_routes import auth_bp
 from app.routes.budget_routes import budget_bp
 from app.routes.category_routes import category_bp
 from app.routes.dashboard_routes import dashboard_bp
+from app.routes.goal_routes import goal_bp
 from app.routes.health_routes import health_bp
 from app.routes.notification_routes import notification_bp
+from app.routes.report_routes import report_bp
 from app.routes.transaction_routes import transaction_bp
 
 
@@ -55,5 +57,7 @@ def create_app(
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(notification_bp)
     app.register_blueprint(budget_bp)
+    app.register_blueprint(goal_bp)
+    app.register_blueprint(report_bp)
 
     return app
